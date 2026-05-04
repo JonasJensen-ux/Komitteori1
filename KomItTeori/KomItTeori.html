@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<title>KOM/IT C hjælp</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+}
+
+/* Overskrift */
+.flot-overskrift {
+    font-size: 40px;
+    color: #4CAF50;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Menu */
+.menu {
+    display: flex;
+    justify-content: center;
+    background: #333;
+}
+
+.menu button {
+    background: none;
+    color: white;
+    border: none;
+    padding: 15px 20px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.menu button:hover {
+    background: #4CAF50;
+}
+
+/* Indhold */
+.side {
+    display: none;
+    padding: 20px;
+}
+
+.active {
+    display: block;
+}
+
+/* Underfaner grid */
+.underfaner {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.underfaner button {
+    background: #f2f2f2;
+    border: 1px solid #ccc;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 6px;
+    text-align: left;
+}
+
+.underfaner button:hover {
+    background: #4CAF50;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<h1 class="flot-overskrift">KOM/IT C Eksamen</h1>
+
+<div class="menu">
+    <button onclick="visSide('forside')">Forside</button>
+    <button onclick="visSide('eksamen')">Eksamensprojekt</button>
+    <button onclick="visSide('begreber')">Begreber</button>
+    <button onclick="visSide('tjekliste')">Tjekliste</button>
+</div>
+
+<!-- FORSIDE -->
+<div id="forside" class="side active">
+    <h2>Hvad er siden?</h2>
+    <p>Denne hjemmeside er til gymnasieelever, der skal afslutte faget Kommunikation og IT på c-niveau.<br>
+På siden her finder du alt det indhold, du skal have med i din rapport, og de mest væsentlige fagbreber,<br>
+som du skal have styr på til eksamen.</p>
+</div>
+
+<!-- EKSAMEN -->
+<div id="eksamen" class="side">
+
+    <h2>Eksamensprojektet</h2>
+
+    <div class="underfaner">
+        <button onclick="visEksamen('indledning')">Indledning og problemformulering</button>
+        <button onclick="visEksamen('analyse')">Problemanalyse</button>
+        <button onclick="visEksamen('kommunikation')">Analyse af kommunikationssituationen</button>
+        <button onclick="visEksamen('maalgruppe')">Målgruppeanalyse</button>
+        <button onclick="visEksamen('afsender')">Afsenderanalyse</button>
+        <button onclick="visEksamen('medie')">Medievalg</button>
+        <button onclick="visEksamen('budskab')">Budskab og virkemidler</button>
+        <button onclick="visEksamen('strategi')">Kommunikationsstrategi</button>
+        <button onclick="visEksamen('it')">IT, teknik og proces</button>
+        <button onclick="visEksamen('test')">Test og brugerfeedback</button>
+        <button onclick="visEksamen('etik')">Etiske og lovmæssige overvejelser</button>
+        <button onclick="visEksamen('proces')">Procesrefleksion og konklusion</button>
+        <button onclick="visEksamen('kilder')">Litteratur og kildeliste</button>
+        <button onclick="visEksamen('bilag')">Bilag</button>
+    </div>
+
+    <!-- INDHOLD -->
+    <div id="indledning" class="eksamen-del">
+        <h3>Indledning og problemformulering</h3>
+        <p>Hvad er kommunikationsopgaven?</p>
+        <p>Hvad er projektets formål?</p>
+        <p>Hvad er rammerne?</p>
+    </div>
+
+    <div id="analyse" class="eksamen-del" style="display:none;">
+        <h3>Problemanalyse</h3>
+        <p>Dokumentér problemets omfang med statistik</p>
+        <p>Inddrag relevante kilder</p>
+        <p>Vis hvorfor problemet er relevant for målgruppen</p>
+    </div>
+
+    <div id="kommunikation" class="eksamen-del" style="display:none;">
+        <h3>Analyse af kommunikationssituationen</h3>
+        <p>Inddrag relevant teori såsom:</p>
+        <ul>
+            <li>Kommunikationsmodeller</li>
+            <li>AIDA</li>
+            <li>KISS</li>
+            <li>Retoriske appelformer</li>
+            <li>Gestaltlove</li>
+        </ul>
+    </div>
+
+    <div id="maalgruppe" class="eksamen-del" style="display:none;">
+        <h3>Målgruppeanalyse</h3>
+        <p>Brug relevante segmenteringsmodeller, for eksempel:</p>
+        <ul>
+            <li>Minerva modellen</li>
+            <li>Mosaic</li>
+            <li>Conzoom</li>
+            <li>De seks generationer</li>
+            <li>Kombiner gerne flere modeller</li>
+            <li>Inddrag eventuelt også kvalitative/kvantitative undersøgelser</li>
+        </ul>
+    </div>
+
+    <div id="afsender" class="eksamen-del" style="display:none;">
+        <h3>Afsenderanalyse</h3>
+        <ul>
+            <li>Hvem er afsender?</li>
+            <li>Hvad er formålet?</li>
+            <li>Hvordan etableres etos?</li>
+        </ul>
+    </div>
+
+    <div id="medie" class="eksamen-del" style="display:none;">
+        <h3>Medievalg</h3>
+        <p>Begrund valg af medier i forhold til målgruppen:</p>
+        <ul>
+            <li>Hvilke platforme anvendes?</li>
+            <li>Hvordan supplerer medierne hinanden?</li>
+            <li>Fordele og ulemper?</li>
+        </ul>
+    </div>
+
+    <div id="budskab" class="eksamen-del" style="display:none;">
+        <h3>Budskab og virkemidler</h3>
+        <ul>
+            <li>Hvordan udformes budskabet?</li>
+            <li>Hvilke visuelle virkemidler anvendes (farver, typografi, layout)?</li>
+            <li>Hvordan påvirkes modtageren?</li>
+        </ul>
+    </div>
+
+    <div id="strategi" class="eksamen-del" style="display:none;">
+        <h3>Kommunikationsstrategi</h3>
+        <p>Beskriv og begrund:</p>
+        <p>-Den overordnede strategi</p>
+        <p>-Hvilke modeller anvendes</p>
+        <p>-hvordan kampagnen forventes at skabe effekt</p>
+    </div>
+
+    <div id="it" class="eksamen-del" style="display:none;">
+        <h3>IT, teknik og proces</h3>
+        <p>Redegør for:</p>
+        <p>-Anvendte programmer</p>
+        <p>-Designprocessen</p>
+        <p>-Arbejdsmetoder</p>
+        <p>-Versionsudvikling og prototyper</p>
+    </div>
+
+    <div id="test" class="eksamen-del" style="display:none;">
+        <h3>Test og brugerfeedback</h3>
+        <p>Produktet skal testes på mindst tre personer fra målgruppen.</p>
+        <p>Beskriv:</p>
+        <p>-Hvem testede I?</p>
+        <p>-Hvad sagde de?</p>
+        <p>-Hvad ændrede I på baggrund af personernes bemærkninger?</p>
+    </div>
+
+    <div id="etik" class="eksamen-del" style="display:none;">
+        <h3>Etiske og lovmæssige overvejelser</h3>
+        <p>Overvej:</p>
+        <p>-Ophavsret</p>
+        <p>-Dataindsamling</p>
+        <p>-Målgruppepåvirkning</p>
+        <p>-Manipulation vs. oplysning</p>
+    </div>
+
+    <div id="proces" class="eksamen-del" style="display:none;">
+        <h3>Procesrefleksion og konklusion</h3>
+        <p>Reflektér over:</p>
+        <p>-Udviklingsforløbet</p>
+        <p>-Hvad har I lært?</p>
+        <p>-Hvordan er produktet blevet forbedret?</p>
+    </div>
+
+    <div id="kilder" class="eksamen-del" style="display:none;">
+        <h3>Litteratur og kildeliste</h3>
+        <p>Liste over anvendte kilder.</p>
+    </div>
+
+    <div id="bilag" class="eksamen-del" style="display:none;">
+        <h3>Bilag</h3>
+        <ul>
+            <li>Storyboard</li>
+            <li>Skitser</li>
+            <li>Flowchart</li>
+            <li>Strukturdiagram</li>
+            <li>Statistik</li>
+            <li>Spørgeskemaer</li>
+            <li>Tidsplan</li>
+            <li>Bilag skal være integreret og omtalt i rapporten</li>
+        </ul>
+    </div>
+
+</div>
+
+<!-- BEGREBER -->
+<div id="begreber" class="side">
+    <h2>Begreber</h2>
+
+    <button onclick="visBegreb('gestalt')">Gestaltlove</button>
+    <button onclick="visBegreb('appelformer')">Appelformer</button>
+    <button onclick="visBegreb('målgruppe2')">Målgruppe</button>
+    <button onclick="visBegreb('afsender2')">Afsender</button>
+    <button onclick="visBegreb('modeller')">Medie</button>
+
+    <div id="gestalt" class="begreb">
+        <h3>Gestaltlove</h3>
+        <div style="font-weight: bold">
+		<p>Loven om figur og baggrund</p>
+		</div>
+		<p>Den mindste afgrændsede figur opfattes som figuren. Man kan blive i tvivl om hvad der er forgrund og baggrund, da det ikke er klart defineret</p>
+		<img src="Billeder/loven om figur og baggrund.png" style="width: 30%; height: 30%; vertical-align: middle;">
+		
+		<div style="font-weight: bold">
+		<p>Loven om top og bund</p>
+		</div>
+		<p>Ifølge gestatloven om kontinuitet, handler om at vores hjerne har en tendens til at opfatte elementer på en linje eller kurve som værende sammenhængende</p>
+		<img src="Billeder/loven om kontinuitet.png" style="width: 30%; height: 30%; vertical-align: middle;">
+		
+			<div style="font-weight: bold">
+		<p>Loven om lighed</p>
+		</div>
+		<p>Loven om lighed handler om symboler, der ligner hinanden, hører sammen. F.eks. passer firkanterne sammen, trekanterne passer sammen og cirklerne passer sammen. Man kan øge samhørigheden ved at de har matchende farver.</p>
+		<img src="Billeder/loven om lighed.png" style="width: 30%; height: 30%; vertical-align: middle;">
+		
+			<div style="font-weight: bold">
+		<p>Loven om lukkethed</p>
+		</div>
+		<p>Symboler der står i samme ramme, opfattes som hørende sammen. Selvom farverne og figurene er forskellige, vil vores hjerne alligevel mene at de hører sammen, fordi de er i samme kasse.</p>
+		<img src="Billeder/loven om lukkethed.png" style="width: 30%; height: 30%; vertical-align: middle;">
+		
+				<div style="font-weight: bold">
+		<p>Loven om sammenhæng</p>
+		</div>
+		<p>Hvis elementer hænger sammen med linjer, opfatter man dem som om de hængde sammen. Eller som i eksemplet, hvor der er en usynlig linje, som man alligevel vil følge.</p>
+		<img src="Billeder/Loven om sammenhæng.png" style="width: 30%; height: 30%; vertical-align: middle;">
+		
+    <div style="font-weight: bold">
+		<p>Loven om nærhed</p>
+		</div>
+		<p>Symboler, der er anbragt nær hinanden opfattes som hørende sammen.</p>
+		<img src="Billeder/loven om nærhed.png" style="width: 30%; height: 30%; vertical-align: middle;">
+		  
+		<div style="font-weight: bold">
+		<p>Loven om nærhed</p>
+		</div>
+		<p>Symboler, der er anbragt nær hinanden opfattes som hørende sammen.</p>
+		<img src="Billeder/Loven om top og bund.png" style="width: 30%; height: 30%; vertical-align: middle;">
+	</div>
+
+    <div id="appelformer" class="begreb" style="display:none;">
+        <h3>Appelformer</h3>
+        <p>Appelformer er retoriske værktøjer, vi bruger til at overbevise vores modtager.<br><br>
+Logos<br>
+Logos betyder logik, og handler om fornuft og argumentation. Logos appellerer til modtagerens logik, og evnen til at kunne tænke rationelt. Her kan man bruge tal, statistikker og udtagelser fra eksperter for at understøtte din holdning. Du kan bruge logos på flere forskellige måder i din argumentation.<br>
+Du kan for eksempel bruge:<br>
+-	Sammenligninger<br>
+-	Eksempler<br>
+-	Årsag-virkning (Du kan sige ”fordi… derfor…”)<br><br>
+Ethos<br>
+Ethos står for troværdighed hos afsenderen. For at man kan stole på en kampagne, reklame, etc., så er det vigtigt at man har en valid afsender, og ikke bruger en rapport, der er skrevet af en 9. klasses elev som kilde. Hvis man har en troværdig afsender, er man langt mere tilbøjelig til at tro på det. Du kan vise ethos ved at vise ekspertise og erfaring. Normalt har de mest kendte firmaer/organisationer meget ethos, da folk mener, at de må have styr på hvad de gør. Ellers ville de ikke være så store som de er.<br>
+Du kan for eksempel bruge ethos ved at:<br>
+-	Forklare ting meget klart<br>
+-	Henvise til faglig viden<br>
+-	Bruge faglige begreber helt rigtigt<br><br>
+Pathos<br>
+Pathos står for følelserne. For eksempel, i en kampagne fra Dansk Retursystem, der gerne vil have dig til at pante mere. De kan sige ting som ”pant for planetens skyld”. Det kan vække din medlidenhed for planeten, og giver dig lyst til at pante, fordi du har ondt af planeten
+Du kan bruge logos ved at appellere til følelser som:<br>
+-	Retfærdighed<br>
+-	Tryghed<br>
+-	Glæde<br>
+-	Vrede<br>
+-	Medlidenhed<br>
+-	Sympati<br>
+.</p>
+    </div>
+
+    <div id="målgruppe2" class="begreb" style="display:none;">
+        <h3>Målgruppe</h3>
+        <p>Helt kort, så handler målgruppen om, hvem materialet går ud til. Det er den specifikke gruppe af mennesker, man vil nå. Målgruppen kan beskrives ud fra køn, alder, interesser, livsstil, arbejde, uddannelse og meget mere. Det er vigtigt, at man tilpasser sit produkt efter sin målgruppe.<br>
+
+Når du laver din målgruppe, kan man kigge på to ting: <br>
+-Geografiske faktorer <br>
+-Psykologiske faktorer.<br><br>
+
+ De geografiske faktorer handler helt simpelt om hvor man bor og lever. De psykologiske faktorer handler om livsstilen (arbejde, holdninger, uddannelse…)<br>
+
+Grunden til at man skal have en målgruppe er, at det gør det langt nemmere at kommunikere sit produkt, hvis man ved hvem man skal kommunikere det til. Det vil jo ikke nytte noget at prøve at sælge græsslåmaskiner til Grønlændere eller matematikbøger til dansklærer.<br>
+
+For at visualiserer din målgruppe, kan du lave en persona. En persona er en fiktiv person, som du selv har opdigtet, for at give et eksempel på et ideelt menneske fra din målgruppe.
+</p>
+    </div>
+
+    <div id="afsender2" class="begreb" style="display:none;">
+        <h3>Afsender</h3>
+        <p>Afsenderen er den person, firma, organisation eller andet, der har udgivet produktet. Man kan sige at det er afsenderen, der starter kommunikationen, fordi de har noget, de gerne vil formidle.<br>
+
+Det vigtigste som afsender er, at man er troværdig og har meget etos, ellers kan produktet være lige meget, hvis man ikke kan stole på det.<br>
+
+Afsenderens vigtigste job er, at tilpasse sit budskab til den ønskede målgruppe, så målgruppen bliver mere tilbøjelig til at være enig med afsenderen. Udover målgruppen, bliver budskabet også påvirket af den kontekst det indgår i. Derfor skal man både tilpasse budskabet til målgruppen og situationen.  
+</p>
+    </div>
+
+    <div id="modeller" class="begreb" style="display:none;">
+        <h3>Medie</h3>
+        <p>Medier er den platform man bruger, når man skal have sendt sit budskab ud. Mediet<br>
+ er mellemledet mellem afsender og modtager.
+ Der er også forskellige former for medier.<br>
+ Traditionelle medier såsom TV, avis og radio kan få budskabet ud til alle på en gang.<br>
+ Der er dog ikke taget højde for målgruppen. Via digitale medier som socialemedier<br>
+ og hjemmesider gør, så man kan kommunikerer mere målrette, fordi deres feed<br>
+ bliver påvirket af algortimer.<br><br>
+
+Du skal også huske at have din målgruppe i tankerne, når du vælger medie.<br>
+ F.eks. hvis du gerne vil have et budskab ud til teenagere, skal det ikke være<br>
+ i en avis, da næsten ingen unge mennesker læser avis. Det gælder også hvis<br>
+ du vil lave en reklamer der henvender sig til pensioniser, skal det nok ikke <br>
+være et Instagram opslag, du laver.<br>
+Valget af medie har også en kæmpe stor betydning, da forskellige former <br>
+for medier har forskellige styrker og svagheder. F. eks. kan videoer være<br>
+ med at give et bedre visuelt udtryk, imens tekster er bedre til at uddybe informationen.</p>
+    </div>
+</div>
+
+<!-- TJEKLISTE -->
+<div id="tjekliste" class="side">
+    <h2>Tjekliste</h2>
+    <ul>
+        <li>Har du forklaret målgruppen?</li>
+        <li>Har du brugt teori?</li>
+        <li>Har du arbejdet med feedback?</li>
+    </ul>
+</div>
+
+<script>
+function visSide(sideId) {
+    let sider = document.getElementsByClassName("side");
+    for (let i = 0; i < sider.length; i++) {
+        sider[i].classList.remove("active");
+    }
+    document.getElementById(sideId).classList.add("active");
+}
+
+function visBegreb(id) {
+    let begreber = document.getElementsByClassName("begreb");
+    for (let i = 0; i < begreber.length; i++) {
+        begreber[i].style.display = "none";
+    }
+    document.getElementById(id).style.display = "block";
+}
+
+function visEksamen(id) {
+    let dele = document.getElementsByClassName("eksamen-del");
+    for (let i = 0; i < dele.length; i++) {
+        dele[i].style.display = "none";
+    }
+    document.getElementById(id).style.display = "block";
+}
+</script>
+
+</body>
+</html>
